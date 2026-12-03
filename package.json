@@ -1,0 +1,31 @@
+{
+  "name": "nitro-ui-local-auth",
+  "packageManager": "bun@1.4.4",
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "workspaces": [
+    "packages/*",
+    "example"
+  ],
+  "overrides": {
+    "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
+    "nitrogen": "1.0.0-alpha.nightly.138.g43e09c161101"
+  },
+  "scripts": {
+    "postinstall": "bun run specs",
+    "specs": "bun run --cwd packages/nitro-local-auth specs",
+    "typecheck": "bun run --cwd packages/nitro-local-auth typecheck && bun run --cwd example typecheck",
+    "test:ios": "bun run --cwd example nitro-ui test --platform ios",
+    "test:android": "bun run --cwd example nitro-ui test --platform android",
+    "example": "bun run --cwd example",
+    "lint": "oxlint --deny-warnings",
+    "format": "bun fmt",
+    "format:check": "bun fmt --check"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.2",
+    "oxlint": "1.96.0",
+    "typescript": "7.0.2"
+  }
+}
