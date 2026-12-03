@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["localauth"],
+  "apple": {
+    "moduleName": "NitroLocalAuth"
+  },
+  "android": {
+    "namespace": ["localauth"],
+    "cxxLibName": "NitroLocalAuth"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}

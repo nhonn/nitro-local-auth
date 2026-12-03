@@ -1,0 +1,7 @@
+export { LocalAuthentication } from './LocalAuthentication.nitro'
+export type { AuthenticateOptions } from './types/AuthenticateOptions'
+export type { AuthenticationError } from './types/AuthenticationError'
+export type { AuthenticationResult } from './types/AuthenticationResult'
+export type { AuthenticationType } from './types/AuthenticationType'
+export type { BiometricsSecurityLevel } from './types/BiometricsSecurityLevel'
+export type { SecurityLevel } from './types/SecurityLevel'
