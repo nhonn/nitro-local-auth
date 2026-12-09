@@ -11,11 +11,11 @@ bun add nitro-local-auth
 
 Requires `nitro-ui-renderer` 0.3.0 or later. Docs: [nitro-local-auth.otterspark.xyz](https://nitro-local-auth.otterspark.xyz). Setup and API: [package README](packages/nitro-local-auth/README.md).
 
-| Path                                                     | Contents                                                                                                                                                                            |
-| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`packages/nitro-local-auth`](packages/nitro-local-auth) | The published package: `LocalAuthentication` spec, Swift and Kotlin implementations and Swift package. See its [README](packages/nitro-local-auth/README.md).                       |
-| [`example`](example)                                     | A NitroUI app that shows the status values and opens prompts, and the native harness tests.                                                                                         |
-| [`website`](website)                                     | The documentation site (Docusaurus), deployed to [nitro-local-auth.otterspark.xyz](https://nitro-local-auth.otterspark.xyz). Run with `cd website && bun install && bun run start`. |
+| Path                                                     | Contents                                                                                                                                                                               |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`packages/nitro-local-auth`](packages/nitro-local-auth) | The published package: `LocalAuthentication` spec, Swift and Kotlin implementations and Swift package. See its [README](packages/nitro-local-auth/README.md).                          |
+| [`example`](example)                                     | A NitroUI app that shows the status values and opens prompts, and the native harness tests.                                                                                            |
+| [`website`](website)                                     | The documentation site (Astro Starlight), deployed to [nitro-local-auth.otterspark.xyz](https://nitro-local-auth.otterspark.xyz). Run with `cd website && bun install && bun run dev`. |
 
 ## Develop
 
