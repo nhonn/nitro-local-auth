@@ -3,8 +3,6 @@ title: LocalAuthentication
 description: The static methods of LocalAuthentication.
 ---
 
-# LocalAuthentication
-
 ```ts
 import { LocalAuthentication } from 'nitro-local-auth'
 ```
@@ -45,7 +43,7 @@ Returns whether the user has enrolled biometrics they can authenticate with. On 
 static getSupportedAuthenticationTypes(): AuthenticationType[]
 ```
 
-Returns the biometric methods the device supports, enrolled or not: [`AuthenticationType`](./types.md#authenticationtype) values. Empty when the device has no biometric hardware. iOS returns at most one type.
+Returns the biometric methods the device supports, enrolled or not: [`AuthenticationType`](/docs/api/types#authenticationtype) values. Empty when the device has no biometric hardware. iOS returns at most one type.
 
 ## getEnrolledLevel
 
@@ -53,7 +51,7 @@ Returns the biometric methods the device supports, enrolled or not: [`Authentica
 static getEnrolledLevel(): SecurityLevel
 ```
 
-Returns the strongest kind of authentication the device has enrolled, as a [`SecurityLevel`](./types.md#securitylevel): `none`, `secret` (passcode only), `biometric_weak` or `biometric_strong`. iOS reports `biometric_strong` for any enrolled biometry; Android reports `biometric_strong` only for Class 3 on Android 11 and later.
+Returns the strongest kind of authentication the device has enrolled, as a [`SecurityLevel`](/docs/api/types#securitylevel): `none`, `secret` (passcode only), `biometric_weak` or `biometric_strong`. iOS reports `biometric_strong` for any enrolled biometry; Android reports `biometric_strong` only for Class 3 on Android 11 and later.
 
 ## isLockedOut
 
@@ -69,9 +67,9 @@ Returns whether biometrics are locked after too many failed attempts. The device
 static authenticate(options?: AuthenticateOptions): Promise<AuthenticationResult>
 ```
 
-Shows the system prompt and resolves when it closes, with an [`AuthenticationResult`](./types.md#authenticationresult). It never rejects: a failure resolves with `success: false` and an [`AuthenticationError`](./error-codes.md). Only one prompt runs at a time; a call while a prompt is open resolves the earlier one with `app_cancel`.
+Shows the system prompt and resolves when it closes, with an [`AuthenticationResult`](/docs/api/types#authenticationresult). It never rejects: a failure resolves with `success: false` and an [`AuthenticationError`](/docs/api/error-codes). Only one prompt runs at a time; a call while a prompt is open resolves the earlier one with `app_cancel`.
 
-Options are described in [`AuthenticateOptions`](./types.md#authenticateoptions). On iOS, add `NSFaceIDUsageDescription` to the app's `Info.plist` before using Face ID; without it the call resolves with `not_available`.
+Options are described in [`AuthenticateOptions`](/docs/api/types#authenticateoptions). On iOS, add `NSFaceIDUsageDescription` to the app's `Info.plist` before using Face ID; without it the call resolves with `not_available`.
 
 ```tsx
 const result = await LocalAuthentication.authenticate({

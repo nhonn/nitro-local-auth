@@ -3,8 +3,6 @@ title: Platform differences
 description: How iOS and Android versions behave.
 ---
 
-# Platform differences
-
 ## Frameworks
 
 |                   | iOS                                                                            | Android                                                                |
@@ -46,4 +44,4 @@ On the keyguard screen, `promptMessage` is the title and `promptDescription` the
 | `user_fallback`, `invalid_context`, `not_interactive` | iOS      |
 | `timeout`, `no_space`, `unable_to_process`            | Android  |
 
-See [Error codes](../api/error-codes.md) for the native source of each.
+See [Error codes](/docs/api/error-codes) for the native source of each.

@@ -3,8 +3,6 @@ title: Installation
 description: Add nitro-local-auth to a NitroUI app.
 ---
 
-# Installation
-
 ```bash
 bun add nitro-local-auth
 bun run nitro-ui prepare
@@ -30,7 +28,7 @@ The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exac
 }
 ```
 
-:::warning NitroUI 0.3.0 pins nightly .137
+:::caution[NitroUI 0.3.0 pins nightly .137]
 
 NitroUI 0.3.0 pins `nitro-core` `.137`. Without the overrides above, `nitro-ui prepare` sees two `nitro-core` versions and the app does not build.
 
@@ -40,5 +38,5 @@ NitroUI 0.3.0 pins `nitro-core` `.137`. Without the overrides above, `nitro-ui p
 
 Both platforms need one declaration in the app before the prompt works:
 
-- [iOS setup](./ios-setup.md): `NSFaceIDUsageDescription` in `Info.plist`.
-- [Android setup](./android-setup.md): the `USE_BIOMETRIC` permission in `AndroidManifest.xml`.
+- [iOS setup](/docs/getting-started/ios-setup): `NSFaceIDUsageDescription` in `Info.plist`.
+- [Android setup](/docs/getting-started/android-setup): the `USE_BIOMETRIC` permission in `AndroidManifest.xml`.

@@ -3,8 +3,6 @@ title: Android setup
 description: Declare the biometric permission.
 ---
 
-# Android setup
-
 Declare the biometric permission in `android/app/src/main/AndroidManifest.xml`:
 
 ```xml
@@ -13,7 +11,7 @@ Declare the biometric permission in `android/app/src/main/AndroidManifest.xml`:
 
 It is a normal permission, granted at install; there is no runtime request.
 
-:::warning Without the permission, nothing is enrolled
+:::caution[Without the permission, nothing is enrolled]
 
 `BiometricManager` throws a `SecurityException` without `USE_BIOMETRIC`. The module catches it: the status methods report no enrollment, and `authenticate` resolves with `not_available` and a warning that names the missing permission.
 
@@ -21,7 +19,7 @@ It is a normal permission, granted at install; there is no runtime request.
 
 ## Requirements
 
-- Android 8 (API 26) or later. Biometric prompts need Android 10 (API 29); on Android 8 and 9 only the device credential is available. See [Android versions](../guides/platform-differences.md#android-versions).
+- Android 8 (API 26) or later. Biometric prompts need Android 10 (API 29); on Android 8 and 9 only the device credential is available. See [Android versions](/docs/guides/platform-differences#android-versions).
 - The prompt is shown on the current NitroUI activity, which the NitroUI host provides. No AndroidX biometric library is added.
 
 ## Testing on the emulator

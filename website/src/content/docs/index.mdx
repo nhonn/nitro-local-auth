@@ -1,0 +1,185 @@
+---
+title: Biometric authentication for NitroUI
+description: Biometric and device passcode authentication for NitroUI apps, built with Nitro 1.0.
+template: splash
+editUrl: false
+hero:
+  title: Biometric unlock, the native way.
+  tagline: Face ID, Touch ID, fingerprint and device passcode for NitroUI apps. The expo-local-authentication API, calling LocalAuthentication on iOS and BiometricPrompt on Android directly. v0.1.0, for NitroUI 0.3, on Nitro 1.0.
+  image:
+    file: ../../assets/logo.svg
+  actions:
+    - text: Get started
+      link: /docs/getting-started/quick-start
+      icon: right-arrow
+    - text: API reference
+      link: /docs/api/local-authentication
+      variant: minimal
+---
+
+{/* Every claim is backed by the package README or the source in packages/nitro-local-auth. */}
+
+import { CardGrid, LinkButton, LinkCard, TabItem, Tabs } from '@astrojs/starlight/components'
+
+```bash
+bun add nitro-local-auth
+```
+
+## Both platforms, one module
+
+A Swift and a Kotlin implementation behind one TypeScript spec.
+
+<CardGrid>
+  <LinkCard
+    title="iOS 16+: Face ID, Touch ID, Optic ID"
+    description="LocalAuthentication. One LAContext prompt with passcode fallback, custom cancel and fallback labels."
+    href="/docs/getting-started/ios-setup"
+  />
+  <LinkCard
+    title="Android 8+: Fingerprint, face and iris"
+    description="BiometricPrompt. The framework prompt with Class 2 or Class 3 biometrics, no AndroidX biometric."
+    href="/docs/getting-started/android-setup"
+  />
+  <LinkCard
+    title="Expo: An API you know"
+    description="expo-local-authentication. The same methods without the Async suffix, with string unions instead of enums."
+    href="/docs/guides/migrating-from-expo"
+  />
+  <LinkCard
+    title="Nitro: Linked by the CLI"
+    description="nitro-core 1.0. nitro-ui prepare generates the bindings and links the Swift and Kotlin sources."
+    href="/docs/getting-started/installation"
+  />
+</CardGrid>
+
+## Built for real prompts
+
+The edge cases of the system prompt, handled in native code.
+
+<CardGrid>
+  <LinkCard
+    title="Synchronous status"
+    description="hasHardware, isEnrolled and getEnrolledLevel return at once, no await needed."
+    href="/docs/guides/checking-availability"
+  />
+  <LinkCard
+    title="Never rejects"
+    description="authenticate resolves with success or one of 15 typed error codes."
+    href="/docs/api/error-codes"
+  />
+  <LinkCard
+    title="Passcode fallback"
+    description="Passcode, PIN, pattern or password by default; biometrics only on request."
+    href="/docs/guides/authenticating#device-fallback"
+  />
+  <LinkCard
+    title="Biometric class"
+    description="Accept Class 2 or only Class 3 biometrics on Android 11 and later."
+    href="/docs/guides/authenticating#android-biometric-class"
+  />
+  <LinkCard
+    title="Cancel from code"
+    description="cancelAuthenticate closes the prompt; a new call replaces the open one."
+    href="/docs/guides/authenticating#one-prompt-at-a-time"
+  />
+  <LinkCard
+    title="Lockout state"
+    description="isLockedOut reports biometrics locked after too many failed attempts."
+    href="/docs/guides/handling-errors#lockout"
+  />
+  <LinkCard
+    title="Setup guards"
+    description="A missing Face ID key or permission gives not_available, not a crash."
+    href="/docs/guides/handling-errors#troubleshooting"
+  />
+  <LinkCard
+    title="Android 8 and later"
+    description="BiometricPrompt from Android 10, the keyguard screen on 8 and 9."
+    href="/docs/guides/platform-differences#android-versions"
+  />
+</CardGrid>
+
+## One call to unlock
+
+Check the status synchronously, await the prompt, switch on a typed error. [Read the guides](/docs/guides/checking-availability).
+
+<Tabs>
+  <TabItem label="Quick start">
+
+```ts
+import { LocalAuthentication } from 'nitro-local-auth'
+
+if (LocalAuthentication.hasHardware() && LocalAuthentication.isEnrolled()) {
+  const result = await LocalAuthentication.authenticate({
+    promptMessage: 'Unlock your account',
+    cancelLabel: 'Not now',
+  })
+  if (result.success) {
+    // Unlocked.
+  }
+}
+```
+
+  </TabItem>
+  <TabItem label="Biometrics only">
+
+```ts
+const result = await LocalAuthentication.authenticate({
+  promptMessage: 'Unlock the vault',
+  promptSubtitle: 'Biometrics only', // Android
+  cancelLabel: 'Not now',
+  disableDeviceFallback: true,
+  biometricsSecurityLevel: 'strong', // Android: Class 3 only
+})
+```
+
+  </TabItem>
+  <TabItem label="Errors">
+
+```ts
+const result = await LocalAuthentication.authenticate()
+if (!result.success) {
+  switch (result.error) {
+    case 'user_cancel':
+    case 'app_cancel':
+      break // Dismissed.
+    case 'lockout':
+      showMessage('Unlock your device first')
+      break
+    default:
+      console.warn(result.error, result.warning)
+  }
+}
+```
+
+  </TabItem>
+</Tabs>
+
+<div class="stats not-content">
+  <div>
+    <strong>7</strong>
+    <span>Static methods</span>
+  </div>
+  <div>
+    <strong>15</strong>
+    <span>Typed error codes</span>
+  </div>
+  <div>
+    <strong>4</strong>
+    <span>Biometric types</span>
+  </div>
+  <div>
+    <strong>6</strong>
+    <span>Exported types</span>
+  </div>
+</div>
+
+<div class="promo not-content">
+  <div>
+    <strong>Add biometric unlock today</strong>
+    <p>Install the package, add one Info.plist key and one permission, and open the prompt.</p>
+  </div>
+  <LinkButton href="/docs/getting-started/installation" variant="secondary">
+    Start the setup
+  </LinkButton>
+</div>

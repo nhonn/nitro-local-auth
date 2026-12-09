@@ -1,0 +1,27 @@
+---
+// Site-wide release announcement above the navigation, followed by any page `banner`.
+import Default from '@astrojs/starlight/components/Banner.astro'
+---
+
+<div class="announcement" data-pagefind-ignore>
+  nitro-local-auth 0.1.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>
+</div>
+<Default />
+
+<style>
+  .announcement {
+    padding: 10px 20px;
+    background: var(--ds-primary);
+    color: var(--ds-on-primary);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+  .announcement a {
+    margin-left: 8px;
+    color: var(--ds-on-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

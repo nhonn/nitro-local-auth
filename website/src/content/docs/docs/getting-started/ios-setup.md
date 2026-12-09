@@ -3,8 +3,6 @@ title: iOS setup
 description: Add the Face ID usage description.
 ---
 
-# iOS setup
-
 Add a Face ID usage description to `ios/<App>/Info.plist`:
 
 ```xml
@@ -14,7 +12,7 @@ Add a Face ID usage description to `ios/<App>/Info.plist`:
 
 iOS shows this string the first time the app asks for Face ID.
 
-:::warning Without the key, Face ID resolves with not_available
+:::caution[Without the key, Face ID resolves with not_available]
 
 iOS terminates an app that opens a Face ID prompt without `NSFaceIDUsageDescription`. To avoid the crash, `authenticate` checks for the key first and, on Face ID devices, resolves with `not_available` and the warning `Add NSFaceIDUsageDescription to the app's Info.plist to use Face ID.` Touch ID devices do not need the key.
 

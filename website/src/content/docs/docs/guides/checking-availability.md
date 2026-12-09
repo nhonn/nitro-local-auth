@@ -3,8 +3,6 @@ title: Checking availability
 description: Decide whether to offer biometric unlock.
 ---
 
-# Checking availability
-
 Five synchronous status methods describe what the device can do. They are cheap, so call them when you render the option rather than caching the result.
 
 | Question                                     | Call                                | Notes                                                         |

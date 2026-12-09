@@ -3,8 +3,6 @@ title: Handling errors
 description: React to each failure, and fix common setup problems.
 ---
 
-# Handling errors
-
 `authenticate` never rejects. A failure resolves with `success: false`, an `error` code and, usually, a `warning`:
 
 ```tsx
@@ -42,7 +40,7 @@ function outcome(result: AuthenticationResult) {
 }
 ```
 
-The full list with platform sources is in [Error codes](../api/error-codes.md).
+The full list with platform sources is in [Error codes](/docs/api/error-codes).
 
 ## Lockout
 
@@ -54,10 +52,10 @@ After too many failed attempts, biometrics lock and the prompt resolves with `lo
 
 | Symptom                                                        | Cause and fix                                                                                                                                  |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| iOS: `not_available` with "Add NSFaceIDUsageDescription…"      | `Info.plist` lacks the Face ID usage description. See [iOS setup](../getting-started/ios-setup.md).                                            |
-| Android: `not_available` with "Add `<uses-permission …`"       | The manifest lacks `USE_BIOMETRIC`, so the status methods also report no enrollment. See [Android setup](../getting-started/android-setup.md). |
+| iOS: `not_available` with "Add NSFaceIDUsageDescription…"      | `Info.plist` lacks the Face ID usage description. See [iOS setup](/docs/getting-started/ios-setup).                                            |
+| Android: `not_available` with "Add `<uses-permission …`"       | The manifest lacks `USE_BIOMETRIC`, so the status methods also report no enrollment. See [Android setup](/docs/getting-started/android-setup). |
 | Android: `not_available`, "Biometric prompts need Android 10…" | Android 8 or 9 with `disableDeviceFallback`. Keep the device fallback on, or hide biometric unlock on these versions.                          |
 | `passcode_not_set`                                             | The device has no passcode, PIN, pattern or password. On Android this includes the keyguard fallback when the device is not secure.            |
 | Simulator or emulator always fails                             | No biometrics or passcode are enrolled. Enroll them first (iOS: Features > Face ID > Enrolled).                                                |
 | An earlier call resolved with `app_cancel`                     | A second `authenticate` call replaced it. Only one prompt runs at a time.                                                                      |
-| `nitro-ui prepare` complains about `nitro-core`                | The app resolves another nightly. Add the [version overrides](../getting-started/installation.md#version-overrides).                           |
+| `nitro-ui prepare` complains about `nitro-core`                | The app resolves another nightly. Add the [version overrides](/docs/getting-started/installation#version-overrides).                           |

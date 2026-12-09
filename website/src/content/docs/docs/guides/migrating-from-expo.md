@@ -3,8 +3,6 @@ title: Migrating from expo-local-authentication
 description: What changes when you port code from Expo.
 ---
 
-# Migrating from expo-local-authentication
-
 The API follows `expo-local-authentication`, with three differences:
 
 1. **Status methods are synchronous.** Only `authenticate` returns a promise.

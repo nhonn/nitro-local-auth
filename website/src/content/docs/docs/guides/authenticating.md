@@ -3,9 +3,7 @@ title: Authenticating
 description: Open the system prompt and configure it.
 ---
 
-# Authenticating
-
-`LocalAuthentication.authenticate(options?)` shows the system prompt and resolves with an [`AuthenticationResult`](../api/types.md#authenticationresult) when it closes. It never rejects.
+`LocalAuthentication.authenticate(options?)` shows the system prompt and resolves with an [`AuthenticationResult`](/docs/api/types#authenticationresult) when it closes. It never rejects.
 
 ```tsx
 const result = await LocalAuthentication.authenticate({
@@ -18,7 +16,7 @@ const result = await LocalAuthentication.authenticate({
 By default the user can fall back to the device passcode, PIN, pattern or password:
 
 - iOS evaluates `deviceOwnerAuthentication`, which offers the passcode after failed biometric attempts, or right away when no biometrics are enrolled.
-- Android allows `DEVICE_CREDENTIAL` in the same prompt (Android 10 and later), or uses the keyguard's confirm-credential screen (see [Android versions](./platform-differences.md#android-versions)).
+- Android allows `DEVICE_CREDENTIAL` in the same prompt (Android 10 and later), or uses the keyguard's confirm-credential screen (see [Android versions](/docs/guides/platform-differences#android-versions)).
 
 ## Biometrics only
 
@@ -71,7 +69,7 @@ const result = await pending // { success: false, error: 'app_cancel' } after 30
 
 `cancelAuthenticate` does nothing when no prompt is open.
 
-:::info The keyguard screen cannot be closed
+:::note[The keyguard screen cannot be closed]
 
 On Android 8 and 9, and on Android 10 without enrolled biometrics, the fallback is the keyguard's confirm-credential screen. `cancelAuthenticate` cannot close it: the promise resolves with `app_cancel` at once, the screen stays until the user leaves it, and its result is ignored.
 

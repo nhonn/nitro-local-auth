@@ -3,8 +3,6 @@ title: Types
 description: Exported TypeScript types.
 ---
 
-# Types
-
 ```ts
 import type {
   AuthenticateOptions,
@@ -20,14 +18,14 @@ import type {
 | ----------------------------------------------------- | ------------ | --------------------------------- |
 | [`AuthenticateOptions`](#authenticateoptions)         | interface    | `authenticate`                    |
 | [`AuthenticationResult`](#authenticationresult)       | interface    | `authenticate`                    |
-| [`AuthenticationError`](./error-codes.md)             | string union | `AuthenticationResult.error`      |
+| [`AuthenticationError`](/docs/api/error-codes)        | string union | `AuthenticationResult.error`      |
 | [`AuthenticationType`](#authenticationtype)           | string union | `getSupportedAuthenticationTypes` |
 | [`SecurityLevel`](#securitylevel)                     | string union | `getEnrolledLevel`                |
 | [`BiometricsSecurityLevel`](#biometricssecuritylevel) | string union | `AuthenticateOptions`             |
 
 ## AuthenticateOptions
 
-Options for [`authenticate`](./local-authentication.md#authenticate). Every field is optional.
+Options for [`authenticate`](/docs/api/local-authentication#authenticate). Every field is optional.
 
 | Field                     | Type                      | Description                                                                                                                                                                                                          |
 | ------------------------- | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -42,13 +40,13 @@ Options for [`authenticate`](./local-authentication.md#authenticate). Every fiel
 
 ## AuthenticationResult
 
-The outcome of [`authenticate`](./local-authentication.md#authenticate). `error` is set exactly when `success` is `false`.
+The outcome of [`authenticate`](/docs/api/local-authentication#authenticate). `error` is set exactly when `success` is `false`.
 
-| Field     | Type                                       | Description                                                                    |
-| --------- | ------------------------------------------ | ------------------------------------------------------------------------------ |
-| `success` | `boolean`                                  | Whether the user authenticated.                                                |
-| `error`   | [`AuthenticationError`](./error-codes.md)? | Why it did not succeed.                                                        |
-| `warning` | `string`?                                  | The platform's description of a failure, for logging. Do not show it to users. |
+| Field     | Type                                            | Description                                                                    |
+| --------- | ----------------------------------------------- | ------------------------------------------------------------------------------ |
+| `success` | `boolean`                                       | Whether the user authenticated.                                                |
+| `error`   | [`AuthenticationError`](/docs/api/error-codes)? | Why it did not succeed.                                                        |
+| `warning` | `string`?                                       | The platform's description of a failure, for logging. Do not show it to users. |
 
 ## AuthenticationType
 

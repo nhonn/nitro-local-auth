@@ -1,0 +1,360 @@
+/*
+ * MiniMax design language: stark white canvas, near-black pills, DM Sans everywhere,
+ * vibrant brand colors reserved for the home page cards. Tokens follow the MiniMax DESIGN.md
+ * (references/minimax-design.md). To switch design systems, remap the --ds-* tokens first.
+ * The site is light only (see src/components/ThemeProvider.astro).
+ */
+
+:root {
+  /* Color tokens */
+  --ds-primary: #0a0a0a;
+  --ds-on-primary: #ffffff;
+  --ds-charcoal: #222222;
+  --ds-slate: #45515e;
+  --ds-steel: #5f5f5f;
+  --ds-stone: #8e8e93;
+  --ds-muted: #a8aab2;
+  --ds-canvas: #ffffff;
+  --ds-surface: #f7f8fa;
+  --ds-surface-soft: #f2f3f5;
+  --ds-hairline: #e5e7eb;
+  --ds-hairline-soft: #eaecf0;
+  --ds-coral: #ff5530;
+  --ds-magenta: #ea5ec1;
+  --ds-blue: #1456f0;
+  --ds-blue-deep: #1d4ed8;
+  --ds-blue-200: #bfdbfe;
+  --ds-success-text: #1ba673;
+  --ds-error: #d45656;
+
+  /* Radius tokens */
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-xxxl: 24px;
+  --ds-radius-hero: 32px;
+  --ds-radius-full: 9999px;
+
+  --ds-font: 'DM Sans Variable', 'DM Sans', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ds-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  /* Starlight mapping */
+  --sl-font: var(--ds-font);
+  --sl-font-mono: var(--ds-mono);
+  --sl-text-h1: 2.5rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-sidebar-width: 17rem;
+  --sl-nav-height: 4rem;
+}
+
+:root[data-theme='light'] {
+  --sl-color-white: var(--ds-primary);
+  --sl-color-gray-1: var(--ds-charcoal);
+  --sl-color-gray-2: var(--ds-slate);
+  --sl-color-gray-3: var(--ds-steel);
+  --sl-color-gray-4: var(--ds-stone);
+  --sl-color-gray-5: var(--ds-hairline);
+  --sl-color-gray-6: var(--ds-surface-soft);
+  --sl-color-gray-7: var(--ds-surface);
+  --sl-color-black: var(--ds-canvas);
+
+  --sl-color-accent-low: var(--ds-blue-200);
+  --sl-color-accent: var(--ds-blue-deep);
+  --sl-color-accent-high: var(--ds-primary);
+
+  --sl-color-text: var(--ds-charcoal);
+  --sl-color-text-accent: var(--ds-blue-deep);
+  --sl-color-bg-nav: rgba(255, 255, 255, 0.92);
+  --sl-color-bg-sidebar: var(--ds-canvas);
+  --sl-color-bg-inline-code: var(--ds-surface-soft);
+  --sl-color-hairline-light: var(--ds-hairline-soft);
+  --sl-color-hairline: var(--ds-hairline-soft);
+  --sl-color-hairline-shade: var(--ds-hairline);
+
+  --sl-color-orange: var(--ds-coral);
+  --sl-color-orange-high: var(--ds-coral);
+  --sl-color-orange-low: var(--ds-surface);
+  --sl-color-blue: var(--ds-blue-deep);
+  --sl-color-blue-high: var(--ds-blue-deep);
+  --sl-color-blue-low: var(--ds-surface);
+  --sl-color-green-high: var(--ds-success-text);
+  --sl-color-red-high: var(--ds-error);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ds-blue-200);
+  color: var(--ds-primary);
+}
+
+/* ---------- Header ---------- */
+
+.header {
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.site-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--ds-primary);
+}
+
+.site-title img {
+  height: 28px;
+}
+
+/* ---------- Sidebar: groups render as small uppercase section labels ---------- */
+
+.sidebar-content .group-label .large {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ds-stone);
+}
+
+.sidebar-content a {
+  font-size: 14px;
+  border-radius: var(--ds-radius-sm);
+}
+
+.sidebar-content a[aria-current='page'] {
+  background: var(--ds-surface);
+  color: var(--ds-primary);
+  font-weight: 500;
+}
+
+/* ---------- Content ---------- */
+
+h1#_top {
+  letter-spacing: -1px;
+}
+
+.sl-markdown-content :is(h2, h3) {
+  font-weight: 600;
+}
+
+.sl-markdown-content h2 {
+  letter-spacing: -0.4px;
+}
+
+.sl-markdown-content a {
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content :not(pre) > code {
+  color: var(--ds-primary);
+  font-weight: 500;
+  border-radius: var(--ds-radius-xs);
+}
+
+.sl-markdown-content a code {
+  color: var(--ds-blue-deep);
+}
+
+/* Code blocks */
+
+.expressive-code {
+  --ec-brdRad: var(--ds-radius-lg);
+  --ec-brdCol: var(--ds-hairline);
+  --ec-codeBg: var(--ds-surface);
+}
+
+/* Tables: flat data-table chrome */
+
+.sl-markdown-content table:not(:where(.not-content *)) {
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-md);
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sl-markdown-content th:not(:where(.not-content *)) {
+  background: var(--ds-surface);
+  color: var(--ds-steel);
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.sl-markdown-content td:not(:where(.not-content *)) {
+  border: none;
+  border-bottom: 1px solid var(--ds-hairline-soft);
+  vertical-align: top;
+}
+
+.sl-markdown-content tbody tr:last-child td:not(:where(.not-content *)) {
+  border-bottom: none;
+}
+
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+
+/* Asides: quiet cards */
+
+.starlight-aside {
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  color: var(--ds-charcoal);
+}
+
+.starlight-aside__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+/* Pagination: recommendation tiles */
+
+.pagination-links a {
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-lg);
+  box-shadow: none;
+}
+
+.pagination-links a:hover {
+  border-color: var(--ds-primary);
+}
+
+/* The changelog page renders CHANGELOG.md, whose own title duplicates the page title. */
+.changelog > h1:first-child {
+  display: none;
+}
+
+/* ---------- Home page (splash) ---------- */
+
+.hero h1 {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -2px;
+  color: var(--ds-primary);
+}
+
+.sl-link-button {
+  border-radius: var(--ds-radius-full);
+  font-weight: 600;
+}
+
+.sl-link-button.primary {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
+
+.sl-link-button.primary:hover {
+  background: var(--ds-charcoal);
+}
+
+.sl-link-button.secondary {
+  border: 1px solid var(--ds-primary);
+  color: var(--ds-primary);
+}
+
+.sl-link-button.minimal {
+  border: 1px solid var(--ds-hairline);
+  color: var(--ds-primary);
+}
+
+.sl-link-card,
+.card {
+  border-radius: var(--ds-radius-xxxl);
+  border-color: var(--ds-hairline);
+}
+
+.sl-link-card:hover {
+  border-color: var(--ds-primary);
+  background: var(--ds-canvas);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--ds-hairline);
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.stats > div {
+  padding: 2rem 1.5rem;
+}
+
+.stats > div + div {
+  border-left: 1px solid var(--ds-hairline);
+}
+
+.stats strong {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: var(--ds-primary);
+}
+
+.stats span {
+  font-size: 14px;
+  color: var(--ds-steel);
+}
+
+.promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 4rem;
+  border-radius: var(--ds-radius-hero);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 196, 120, 0.7), transparent 50%), var(--ds-coral);
+  color: var(--ds-on-primary);
+}
+
+.promo strong {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.promo .sl-link-button {
+  background: var(--ds-canvas);
+  border-color: var(--ds-hairline);
+  color: var(--ds-primary);
+}
+
+@media (max-width: 50rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats > div:nth-child(3) {
+    border-left: none;
+  }
+
+  .stats > div:nth-child(n + 3) {
+    border-top: 1px solid var(--ds-hairline);
+  }
+
+  .promo {
+    padding: 2.5rem 1.75rem;
+  }
+
+  .promo strong {
+    font-size: 1.875rem;
+  }
+}

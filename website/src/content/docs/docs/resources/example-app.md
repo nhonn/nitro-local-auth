@@ -3,8 +3,6 @@ title: Example app
 description: The NitroUI example app and native harness tests.
 ---
 
-# Example app
-
 [`example/`](https://github.com/nhonn/nitro-local-auth/tree/master/example) is a NitroUI app that shows every status value and opens prompts. It depends on the package through the workspace (`nitro-local-auth: workspace:*`) and on NitroUI 0.3.0.
 
 ## What it shows

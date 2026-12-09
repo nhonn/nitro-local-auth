@@ -1,12 +1,12 @@
-// Cloudflare Workers static assets. Deploy with `bun run build && bunx wrangler@4 deploy` from website/.
+// Cloudflare Workers static assets. Deploy with `bun run deploy` (astro build && wrangler deploy) from website/.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "nitro-local-auth-docs",
   "compatibility_date": "2026-12-05",
   "assets": {
-    "directory": "./build",
-    // Docusaurus with trailingSlash: false emits docs/page.html for /docs/page.
-    "html_handling": "auto-trailing-slash",
+    "directory": "./dist",
+    // Astro emits docs/page/index.html; serve it at /docs/page, matching trailingSlash: 'never'.
+    "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page",
   },
 }

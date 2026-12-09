@@ -3,9 +3,7 @@ title: Error codes
 description: Every AuthenticationError value and its native source.
 ---
 
-# Error codes
-
-`AuthenticationError` is a string union of 15 values. It is set on [`AuthenticationResult.error`](./types.md#authenticationresult) exactly when `success` is `false`.
+`AuthenticationError` is a string union of 15 values. It is set on [`AuthenticationResult.error`](/docs/api/types#authenticationresult) exactly when `success` is `false`.
 
 | Code                    | Meaning                                                                                  | iOS source (`LAError`)                                     | Android source                                                                                                                              |
 | ----------------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,4 +23,4 @@ description: Every AuthenticationError value and its native source.
 | `not_interactive`       | The app may not show the prompt, for example while it is in the background.              | `notInteractive`                                           | n/a                                                                                                                                         |
 | `unknown`               | Any other platform error. The `warning` field describes it.                              | Any other code                                             | Any other code                                                                                                                              |
 
-`warning` carries the platform's message for logs only. See [Handling errors](../guides/handling-errors.md) for grouping the codes in app logic.
+`warning` carries the platform's message for logs only. See [Handling errors](/docs/guides/handling-errors) for grouping the codes in app logic.
