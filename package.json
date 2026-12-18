@@ -16,6 +16,7 @@
     "postinstall": "bun run specs",
     "specs": "bun run --cwd packages/nitro-local-auth specs",
     "typecheck": "bun run --cwd packages/nitro-local-auth typecheck && bun run --cwd example typecheck",
+    "test": "cd packages/nitro-local-auth && bun test --pass-with-no-tests",
     "test:ios": "bun run --cwd example nitro-ui test --platform ios",
     "test:android": "bun run --cwd example nitro-ui test --platform android",
     "example": "bun run --cwd example",

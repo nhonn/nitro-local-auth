@@ -49,6 +49,7 @@ jobs:
       - run: bun run lint
       - run: bun run format:check
       - run: bun run typecheck
+      - run: bun run test
 
       - name: Publish
         working-directory: ${{ env.PACKAGE_DIR }}
