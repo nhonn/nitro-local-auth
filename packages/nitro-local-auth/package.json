@@ -1,6 +1,6 @@
 {
   "name": "nitro-local-auth",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Biometric and device passcode authentication for NitroUI apps, built with Nitro 1.0.",
   "type": "module",
   "module": "./src/index.ts",

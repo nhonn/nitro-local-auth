@@ -2,6 +2,12 @@
 
 All notable changes to `nitro-local-auth` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0, minor versions may contain breaking changes.
 
+## [0.2.0] - 2026-12-18
+
+### Changed
+
+- Pinned `nitro-core` (and `nitrogen`) to `1.0.0-alpha.nightly.137.gd4793c40b8b8`, the nightly that NitroUI 0.3.0 through 0.6.1 pin, so apps no longer need a package-manager override.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
@@ -11,4 +17,5 @@ All notable changes to `nitro-local-auth` are documented here. The format follow
 - `authenticate` with prompt texts, cancel and fallback labels, device fallback, confirmation and Android biometric class options, resolving with an `AuthenticationResult` instead of rejecting.
 - `cancelAuthenticate`.
 
+[0.2.0]: https://github.com/nhonn/nitro-local-auth/releases/tag/v0.2.0
 [0.1.0]: https://github.com/nhonn/nitro-local-auth/commits/master

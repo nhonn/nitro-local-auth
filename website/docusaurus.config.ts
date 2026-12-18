@@ -68,7 +68,7 @@ const config: Config = {
     announcementBar: {
       id: 'release-0-1-0',
       content:
-        'nitro-local-auth 0.1.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>',
+        'nitro-local-auth 0.2.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>',
       isCloseable: true,
     },
     navbar: {
