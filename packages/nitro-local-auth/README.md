@@ -1,5 +1,7 @@
 # nitro-local-auth
 
+[![npm](https://img.shields.io/npm/v/nitro-local-auth)](https://www.npmjs.com/package/nitro-local-auth) · [Documentation](https://nitro-local-auth.otterspark.xyz) · [GitHub](https://github.com/nhonn/nitro-local-auth)
+
 Biometric and device passcode authentication for [NitroUI](https://nitro-ui.com) apps: Face ID, Touch ID and Optic ID on iOS, fingerprint, face and iris on Android. The API follows `expo-local-authentication`, built on Nitro 1.0 (`nitro-core`) and calling the platform frameworks directly: `LocalAuthentication` on iOS, and the framework `android.hardware.biometrics` `BiometricManager` and `BiometricPrompt` on Android, with no AndroidX biometric dependency.
 
 ## Install

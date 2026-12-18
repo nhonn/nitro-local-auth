@@ -1,7 +1,7 @@
 {
   "name": "nitro-local-auth",
   "version": "0.2.0",
-  "description": "Biometric and device passcode authentication for NitroUI apps, built with Nitro 1.0.",
+  "description": "Face ID, Touch ID, Optic ID and Android fingerprint authentication with passcode fallback for NitroUI apps. An expo-local-authentication alternative built as a Nitro module.",
   "type": "module",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
@@ -42,13 +42,22 @@
     "nitro-ui",
     "nitro",
     "nitro-modules",
+    "nitrogen",
     "local-authentication",
+    "expo-local-authentication",
     "biometrics",
+    "biometric-authentication",
+    "authentication",
     "face-id",
     "touch-id",
+    "optic-id",
     "fingerprint",
+    "biometric-prompt",
+    "passcode",
     "ios",
-    "android"
+    "android",
+    "swift",
+    "kotlin"
   ],
   "license": "MIT",
   "author": "Noah Nguyen <noahnguyen078@gmail.com>",
@@ -57,7 +66,7 @@
     "url": "git+https://github.com/nhonn/nitro-local-auth.git",
     "directory": "packages/nitro-local-auth"
   },
-  "homepage": "https://github.com/nhonn/nitro-local-auth#readme",
+  "homepage": "https://nitro-local-auth.otterspark.xyz",
   "bugs": {
     "url": "https://github.com/nhonn/nitro-local-auth/issues"
   },

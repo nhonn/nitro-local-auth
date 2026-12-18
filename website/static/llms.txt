@@ -1,0 +1,48 @@
+# nitro-local-auth
+
+> Biometric and device passcode authentication for NitroUI apps: Face ID, Touch ID and Optic ID on iOS, fingerprint, face and iris on Android. The API follows expo-local-authentication. It is a Nitro module (nitro-core 1.0) in Swift and Kotlin that calls iOS LocalAuthentication (LAContext) and Android BiometricPrompt directly, with no AndroidX biometric dependency.
+
+Install with `bun add nitro-local-auth`, then run `bun run nitro-ui prepare`. Requires nitro-ui-renderer 0.3.0 or later, iOS 16+, Android 8+ (biometric prompts need Android 10+). iOS needs `NSFaceIDUsageDescription` in Info.plist; Android needs the `android.permission.USE_BIOMETRIC` permission.
+
+```tsx
+import { LocalAuthentication } from 'nitro-local-auth'
+
+if (LocalAuthentication.hasHardware() && LocalAuthentication.isEnrolled()) {
+  const result = await LocalAuthentication.authenticate({ promptMessage: 'Unlock your account' })
+  if (result.success) {
+    // Unlocked.
+  } else if (result.error === 'user_cancel') {
+    // The user dismissed the prompt.
+  }
+}
+```
+
+Status methods (`hasHardware`, `isEnrolled`, `getSupportedAuthenticationTypes`, `getEnrolledLevel`, `isLockedOut`) are synchronous. `authenticate(options?)` returns `Promise<AuthenticationResult>` (`{ success, error?, warning? }`) and never rejects. `cancelAuthenticate()` closes the open prompt.
+
+## Docs
+
+- [Overview](https://nitro-local-auth.otterspark.xyz/docs): what the package covers and its requirements
+- [Installation](https://nitro-local-auth.otterspark.xyz/docs/getting-started/installation): install, NitroUI CLI and nitro-core version overrides
+- [iOS setup](https://nitro-local-auth.otterspark.xyz/docs/getting-started/ios-setup): Face ID usage description
+- [Android setup](https://nitro-local-auth.otterspark.xyz/docs/getting-started/android-setup): biometric permission
+- [Quick start](https://nitro-local-auth.otterspark.xyz/docs/getting-started/quick-start): the smallest working prompt
+
+## Guides
+
+- [Checking availability](https://nitro-local-auth.otterspark.xyz/docs/guides/checking-availability)
+- [Authenticating](https://nitro-local-auth.otterspark.xyz/docs/guides/authenticating)
+- [Handling errors](https://nitro-local-auth.otterspark.xyz/docs/guides/handling-errors)
+- [Platform differences](https://nitro-local-auth.otterspark.xyz/docs/guides/platform-differences)
+- [Migrating from expo-local-authentication](https://nitro-local-auth.otterspark.xyz/docs/guides/migrating-from-expo)
+
+## API
+
+- [LocalAuthentication](https://nitro-local-auth.otterspark.xyz/docs/api/local-authentication)
+- [Types](https://nitro-local-auth.otterspark.xyz/docs/api/types)
+- [Error codes](https://nitro-local-auth.otterspark.xyz/docs/api/error-codes)
+
+## Optional
+
+- [Changelog](https://nitro-local-auth.otterspark.xyz/docs/resources/changelog)
+- [Source on GitHub](https://github.com/nhonn/nitro-local-auth)
+- [npm package](https://www.npmjs.com/package/nitro-local-auth)

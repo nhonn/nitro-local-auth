@@ -14,6 +14,26 @@ const config: Config = {
   baseUrl: '/',
   trailingSlash: false,
 
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: 'nitro-local-auth',
+        description:
+          'Face ID, Touch ID, Optic ID and Android fingerprint authentication with passcode fallback for NitroUI apps. An expo-local-authentication alternative built as a Nitro module.',
+        url: 'https://nitro-local-auth.otterspark.xyz',
+        codeRepository: repo,
+        programmingLanguage: ['TypeScript', 'Swift', 'Kotlin'],
+        runtimePlatform: ['iOS', 'Android', 'NitroUI'],
+        license: 'https://opensource.org/licenses/MIT',
+        author: { '@type': 'Person', name: 'Noah Nguyen' },
+      }),
+    },
+  ],
+
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
   markdown: {
@@ -59,6 +79,13 @@ const config: Config = {
   ],
 
   themeConfig: {
+    metadata: [
+      {
+        name: 'keywords',
+        content:
+          'nitro-ui, nitro modules, biometric authentication, face id, touch id, optic id, fingerprint, biometricprompt, expo-local-authentication alternative, ios, android',
+      },
+    ],
     // The MiniMax design has no dark palette; enable the switch only after adding dark tokens.
     colorMode: {
       defaultMode: 'light',

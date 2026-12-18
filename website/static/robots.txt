@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nitro-local-auth.otterspark.xyz/sitemap.xml
