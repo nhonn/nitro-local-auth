@@ -3,7 +3,7 @@
 [![CI](https://github.com/nhonn/nitro-local-auth/actions/workflows/ci.yml/badge.svg)](https://github.com/nhonn/nitro-local-auth/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/nitro-local-auth)](https://www.npmjs.com/package/nitro-local-auth)
 
-Biometric and device passcode authentication for [NitroUI](https://nitro-ui.com) apps, in the shape of `expo-local-authentication`, built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.138`) on the platform frameworks: `LocalAuthentication` on iOS, `BiometricPrompt` on Android.
+Biometric and device passcode authentication for [NitroUI](https://nitro-ui.com) apps, in the shape of `expo-local-authentication`, built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.137`) on the platform frameworks: `LocalAuthentication` on iOS, `BiometricPrompt` on Android.
 
 ```sh
 bun add nitro-local-auth

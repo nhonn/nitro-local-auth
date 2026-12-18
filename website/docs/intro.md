@@ -37,7 +37,7 @@ if (result.success) {
 | Requirement         | Version                                                                                                                       |
 | ------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | `nitro-ui-renderer` | 0.3.0 or later (peer dependency)                                                                                              |
-| `nitro-core`        | `1.0.0-alpha.nightly.138.g43e09c161101` exactly; see [version overrides](./getting-started/installation.md#version-overrides) |
+| `nitro-core`        | `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly; see [version overrides](./getting-started/installation.md#version-overrides) |
 | iOS                 | 16 or later (the Swift package's deployment target)                                                                           |
 | Android             | 8 or later; biometric prompts need 10 or later, see [Android versions](./guides/platform-differences.md#android-versions)     |
 

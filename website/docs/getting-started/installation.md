@@ -17,24 +17,20 @@ The NitroUI CLI finds the package through its `nitro.json`, generates its bindin
 | Package             | Version                                                     |
 | ------------------- | ----------------------------------------------------------- |
 | `nitro-ui-renderer` | `>=0.3.0`                                                   |
-| `nitro-core`        | `1.0.0-alpha.nightly.138.g43e09c161101` (dependency, exact) |
+| `nitro-core`        | `1.0.0-alpha.nightly.137.gd4793c40b8b8` (dependency, exact) |
 
 ## Version overrides
 
-The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK, so an app whose NitroUI release pins another nightly must override both packages in its `package.json`:
+The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK. NitroUI 0.3.0 through 0.6.1 pin this same nightly, so those apps need no overrides.
+
+If your NitroUI release pins another nightly, `nitro-ui prepare` sees two `nitro-core` versions and the app does not build. Override both packages in the app's `package.json`:
 
 ```json
 "overrides": {
-  "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
-  "nitrogen": "1.0.0-alpha.nightly.138.g43e09c161101"
+  "nitro-core": "1.0.0-alpha.nightly.137.gd4793c40b8b8",
+  "nitrogen": "1.0.0-alpha.nightly.137.gd4793c40b8b8"
 }
 ```
-
-:::warning NitroUI 0.3.0 pins nightly .137
-
-NitroUI 0.3.0 pins `nitro-core` `.137`. Without the overrides above, `nitro-ui prepare` sees two `nitro-core` versions and the app does not build.
-
-:::
 
 ## Platform setup
 
