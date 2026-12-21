@@ -4,7 +4,7 @@ Thanks for helping improve `nitro-local-auth`. Bug reports, fixes and documentat
 
 ## Set up
 
-You need [Bun](https://bun.sh) 1.4.4 or newer. iOS work needs Xcode 27; Android work needs the Android SDK and NDK that NitroUI requires.
+You need [Bun](https://bun.sh) 1.5.0 or newer. iOS work needs Xcode 27; Android work needs the Android SDK and NDK that NitroUI requires.
 
 ```sh
 bun install          # links the workspace, generates bindings and prepares the example

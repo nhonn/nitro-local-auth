@@ -2,3 +2,20 @@
 printWidth = 100
 semi = false
 singleQuote = true
+
+[lint]
+ignorePatterns = ["**/nitrogen/generated/**", "**/.nitro/**", "**/.build/**"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "error"
+
+[lint.rules]
+"no-unused-vars" = "off"
+"react/react-in-jsx-scope" = "off"
+# oxlint only ran the typescript, unicorn, oxc, import and react plugins.
+# Bun turns on these others by default, so switch them off to match.
+"jsx-a11y/*" = "off"
+"promise/*" = "off"
+"n/*" = "off"
+"bun:test/*" = "off"
