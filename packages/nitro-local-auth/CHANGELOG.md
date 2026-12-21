@@ -2,6 +2,12 @@
 
 All notable changes to `nitro-local-auth` are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html). Until 1.0, minor versions may contain breaking changes.
 
+## [Unreleased]
+
+### Fixed
+
+- Android: the module no longer fails to compile on `BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON`, a hidden framework constant. The prompt's Cancel button already resolves `user_cancel` through its own listener.
+
 ## [0.2.0] - 2026-12-18
 
 ### Changed
