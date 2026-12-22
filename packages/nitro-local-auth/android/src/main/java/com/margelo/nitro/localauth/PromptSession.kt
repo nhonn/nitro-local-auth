@@ -172,8 +172,8 @@ internal class PromptSession private constructor(private val options: Authentica
         BiometricPrompt.BIOMETRIC_ERROR_CANCELED -> AuthenticationError.SYSTEM_CANCEL
         BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT,
         BiometricPrompt.BIOMETRIC_ERROR_LOCKOUT_PERMANENT -> AuthenticationError.LOCKOUT
-        BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED,
-        BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON -> AuthenticationError.USER_CANCEL
+        // The negative button reports through its own listener, not as an error.
+        BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED -> AuthenticationError.USER_CANCEL
         BiometricPrompt.BIOMETRIC_ERROR_NO_BIOMETRICS -> AuthenticationError.NOT_ENROLLED
         BiometricPrompt.BIOMETRIC_ERROR_NO_DEVICE_CREDENTIAL -> AuthenticationError.PASSCODE_NOT_SET
         else -> AuthenticationError.UNKNOWN
