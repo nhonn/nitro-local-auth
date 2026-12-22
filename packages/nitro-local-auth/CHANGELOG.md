@@ -4,6 +4,10 @@ All notable changes to `nitro-local-auth` are documented here. The format follow
 
 ## [Unreleased]
 
+### Changed
+
+- The example app now uses NitroUI 0.7.0. The `nitro-ui-renderer` peer range `>=0.3.0` already covers it, and NitroUI 0.7.0 still pins `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`, so no API or native changes.
+
 ### Fixed
 
 - Android: the module no longer fails to compile on `BiometricPrompt.BIOMETRIC_ERROR_NEGATIVE_BUTTON`, a hidden framework constant. The prompt's Cancel button already resolves `user_cancel` through its own listener.
