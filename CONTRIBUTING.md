@@ -29,6 +29,8 @@ bun run format:check   # `bun run format` fixes formatting
 bun run typecheck
 ```
 
+`bun install` sets up a pre-commit hook (`.githooks/pre-commit`) that runs these three checks.
+
 Native behaviour is covered by [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness) tests in `example/__tests__`, which run inside the example app:
 
 ```sh
