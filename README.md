@@ -67,6 +67,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the pull request checklist, and the [
 
 The root `overrides` pin `nitro-core` and `nitrogen` to the same nightly for the whole workspace, including the NitroUI CLI that prepares the example.
 
+Part of [OtterSpark OSS](https://oss.otterspark.xyz/).
+
 ## License
 
 [MIT](LICENSE)
